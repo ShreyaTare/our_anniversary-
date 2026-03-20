@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Anniversary ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    overflow: hidden;
+}
+
+/* Center layout */
+.wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Floating hearts & texts */
+.floating {
+    position: fixed;
+    bottom: -20px;
+    font-weight: bold;
+    animation: floatUp linear forwards;
+    white-space: nowrap;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* Card */
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Title */
+.title {
+    font-size: 26px;
+    font-weight: bold;
+    background: linear-gradient(45deg, #ff4d6d, #ff85a2, #ff4d6d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: glow 2s infinite alternate, bounce 2s infinite;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff85a2;
+    }
+    to {
+        text-shadow: 0 0 20px #ff4d6d, 0 0 30px #ff85a2;
+    }
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+p {
+    font-size: 15px;
+}
+
+/* Buttons */
+.buttons {
+    margin-top: 15px;
+    position: relative;
+    height: 80px;
+}
+
+button {
+    padding: 10px 16px;
+    font-size: 15px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    position: absolute;
+}
+
+#yesBtn {
+    background-color: #28a745;
+    color: white;
+    left: 20%;
+}
+
+#noBtn {
+    background-color: #dc3545;
+    color: white;
+    left: 60%;
+}
+
+/* Message */
+#message {
+    margin-top: 15px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* Mobile */
+@media (max-width: 400px) {
+    .title { font-size: 20px; }
+    button { font-size: 13px; padding: 8px 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+    <div class="container">
+        <h1 class="title">❤️ Happy Anniversary ❤️</h1>
+        <p>To my dear husband, you are my happiness 💖</p>
+
+        <h3>Are you happy after marrying me? 😏</h3>
+
+        <div class="buttons">
+            <button id="yesBtn" onclick="showLove()">Yes 💕</button>
+            <button id="noBtn">No 😜</button>
+        </div>
+
+        <div id="message"></div>
+    </div>
+</div>
+
+<script>
+// Create floating elements (hearts + texts)
+function createFloating() {
+    const el = document.createElement("div");
+    el.classList.add("floating");
+
+    const items = [
+        "💖",
+        "❤️",
+        "💞",
+        "Happy Anniversary 💕",
+        "Shreya ❤️ Mahaveer"
+    ];
+
+    el.innerText = items[Math.floor(Math.random() * items.length)];
+
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (14 + Math.random() * 16) + "px";
+    el.style.animationDuration = (5 + Math.random() * 4) + "s";
+    el.style.color = "#ff4d6d";
+
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 8000);
+}
+
+// Continuous floating
+setInterval(createFloating, 500);
+
+// Move "No" button
+const noBtn = document.getElementById("noBtn");
+const buttonsDiv = document.querySelector(".buttons");
+
+function moveButton() {
+    const maxX = buttonsDiv.clientWidth - noBtn.offsetWidth;
+    const maxY = buttonsDiv.clientHeight - noBtn.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+// Yes button message
+function showLove() {
+    document.getElementById("message").innerText =
+    "I knew it 😍 Love you forever ❤️🥰";
+}
+</script>
+
+</body>
+</html>
